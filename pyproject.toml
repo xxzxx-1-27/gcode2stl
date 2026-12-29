@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gcode2stl"
+version = "0.1.0"
+description = "Convert 3D printing G-code into watertight solid STL models (CLI + GUI)."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.24",
+    "shapely>=2.0",
+    "manifold3d>=2.5",
+    "trimesh>=4.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+dnd = ["tkinterdnd2>=0.3"]
+
+[project.scripts]
+gcode2stl = "gcode2stl.cli:main"
+gcode2stl-gui = "gcode2stl.gui:main"
+
+[tool.setuptools.packages.find]
+include = ["gcode2stl*"]
