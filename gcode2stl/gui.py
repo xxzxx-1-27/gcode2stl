@@ -11,7 +11,11 @@ import tkinter as tk
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
-from .converter import ConvertOptions, ConvertResult, convert_gcode_to_stl
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from gcode2stl.converter import ConvertOptions, ConvertResult, convert_gcode_to_stl
+else:
+    from .converter import ConvertOptions, ConvertResult, convert_gcode_to_stl
 
 try:
     from tkinterdnd2 import DND_FILES, TkinterDnD  # type: ignore
@@ -279,10 +283,18 @@ class GCode2STLApp:
 
 
 def main() -> int:
-    root = TkinterDnD.Tk() if _HAS_DND else tk.Tk()  # type: ignore[name-defined]
-    GCode2STLApp(root)
-    root.mainloop()
-    return 0
+    try:
+        root = TkinterDnD.Tk() if _HAS_DND else tk.Tk()  # type: ignore[name-defined]
+        GCode2STLApp(root)
+        root.mainloop()
+        return 0
+    except Exception:
+        import traceback
+
+        traceback.print_exc()
+        if sys.stdin is not None and sys.stdin.isatty():
+            input("\n按回车键退出...")
+        return 1
 
 
 if __name__ == "__main__":

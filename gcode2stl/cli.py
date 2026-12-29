@@ -7,7 +7,11 @@ import glob
 import sys
 from pathlib import Path
 
-from .converter import ConvertOptions, convert_gcode_to_stl
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from gcode2stl.converter import ConvertOptions, convert_gcode_to_stl
+else:
+    from .converter import ConvertOptions, convert_gcode_to_stl
 
 
 def build_parser() -> argparse.ArgumentParser:
